@@ -141,7 +141,7 @@ room_rnum add_room(struct room_data *room)
   i = top_of_world + 1;
   do {
     i--;
-    for (j = 0; j < DIR_COUNT; j++)
+    for (j = 0; j < NUM_OF_DIRS; j++)
       if (W_EXIT(i, j) && W_EXIT(i, j)->to_room != NOWHERE)
 	W_EXIT(i, j)->to_room += (W_EXIT(i, j)->to_room >= found);
   } while (i > 0);
@@ -224,11 +224,12 @@ int delete_room(room_rnum rnum)
   }
 
   /* Change any exit going to this room to go the void. Also fix all the exits 
-   * pointing to rooms above this. */
+   * pointing to rooms above this, across all NUM_OF_DIRS slots so diagonal
+   * exits stay consistent even when diagonals are temporarily disabled. */
   i = top_of_world + 1;
   do {
     i--;
-    for (j = 0; j < DIR_COUNT; j++) {
+    for (j = 0; j < NUM_OF_DIRS; j++) {
       if (W_EXIT(i, j) == NULL)
         continue;
       else if (W_EXIT(i, j)->to_room > rnum)
@@ -420,8 +421,9 @@ int save_rooms(zone_rnum rzone)
 
   fprintf(sf, "%s", convert_from_tabs(buf2));
  
-      /* Now you write out the exits for the room. */
-      for (j = 0; j < DIR_COUNT; j++) {
+      /* Write out all NUM_OF_DIRS exits so diagonal exits are not lost on disk
+       * when diagonals are temporarily disabled via cedit. */
+      for (j = 0; j < NUM_OF_DIRS; j++) {
 	if (R_EXIT(room, j)) {
 	  int dflag;
 	  if (R_EXIT(room, j)->general_description) {
@@ -548,7 +550,7 @@ int copy_room_strings(struct room_data *dest, struct room_data *source)
   dest->description = str_udup(source->description);
   dest->name = str_udup(source->name);
 
-  for (i = 0; i < DIR_COUNT; i++) {
+  for (i = 0; i < NUM_OF_DIRS; i++) {
     if (!R_EXIT(source, i))
       continue;
 
@@ -579,7 +581,7 @@ int free_room_strings(struct room_data *room)
     free_ex_descriptions(room->ex_description);
 
   /* Free exits. */
-  for (i = 0; i < DIR_COUNT; i++) {
+  for (i = 0; i < NUM_OF_DIRS; i++) {
     if (room->dir_option[i]) {
       if (room->dir_option[i]->general_description)
         free(room->dir_option[i]->general_description);
