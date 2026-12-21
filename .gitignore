@@ -13,6 +13,9 @@ src/depend
 src/util/depend
 build/*
 
+# Do not commit startup.sh script
+startup.sh
+
 # Do not commit Log files
 logs/*
 
