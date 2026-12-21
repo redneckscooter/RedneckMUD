@@ -99,10 +99,23 @@ struct oasis_olc_data {
   char *help_text;               /* hedit: that row's text, as opened     */
   int help_line_shared;          /* hedit: keyword line not unique at open*/
   char *storage;                 /* used for 'tedit'         */
+  char *tedit_str;               /* tedit: private draft     */
+  char *tedit_orig;              /* tedit: text at open      */
+  char **tedit_target;           /* tedit: live text target  */
+  unsigned long tedit_version;   /* tedit: save generation   */
   struct char_data *mob;         /* used for 'medit'         */
   struct room_data *room;        /* used for 'redit'         */
   struct obj_data *obj;          /* used for 'oedit'         */
   struct zone_data *zone;        /* used for 'zedit'         */
+  unsigned long *zedit_orig_ids; /* zedit: live cmd_ids loaded at open */
+  int zedit_num_orig_ids;        /* zedit: count of zedit_orig_ids     */
+  int zedit_has_orig_ids;        /* zedit: draft was opened from live  */
+  int zedit_hook_disabled;       /* zedit: rows disabled by live hook  */
+  char zedit_edit_cmd;           /* zedit: pre-edit command type       */
+  bool zedit_edit_if_flag;       /* zedit: pre-edit if_flag            */
+  int zedit_edit_arg1_vnum;      /* zedit: pre-edit mob/obj arg1 vnum  */
+  int zedit_edit_arg3_vnum;      /* zedit: pre-edit P arg3 vnum        */
+  unsigned long zedit_edit_id;   /* zedit: pre-edit cmd_id             */
   struct shop_data *shop;        /* used for 'sedit'         */
   struct config_data *config;    /* used for 'cedit'         */
   struct aq_data *quest;         /* used for 'qedit'         */
@@ -135,6 +148,10 @@ extern const char *nrm, *grn, *cyn, *yel;
 #define OLC_ZNUM(d)    (OLC(d)->zone_num) /**< Real zone number.	*/
 
 #define OLC_STORAGE(d) (OLC(d)->storage)  /**< char pointer.	*/
+#define OLC_TEDIT_STR(d)     (OLC(d)->tedit_str)     /**< tedit draft.	*/
+#define OLC_TEDIT_ORIG(d)    (OLC(d)->tedit_orig)    /**< tedit baseline.	*/
+#define OLC_TEDIT_TARGET(d)  (OLC(d)->tedit_target)  /**< tedit target.	*/
+#define OLC_TEDIT_VERSION(d) (OLC(d)->tedit_version) /**< tedit version.	*/
 #define OLC_ROOM(d)    (OLC(d)->room)     /**< Room structure.	*/
 #define OLC_OBJ(d)     (OLC(d)->obj)      /**< Object structure.	*/
 #define OLC_ZONE(d)    (OLC(d)->zone)     /**< Zone structure.	*/
@@ -259,6 +276,18 @@ extern const char *nrm, *grn, *cyn, *yel;
 #define ZEDIT_LEV_MIN           24
 #define ZEDIT_LEV_MAX           25
 #define ZEDIT_ZONE_CLAIM        26
+
+/* True while OLC_VAL(d) names an active reset command cursor in CON_ZEDIT. */
+static inline int zedit_is_editing_command(int mode)
+{
+  return (mode == ZEDIT_COMMAND_TYPE ||
+          mode == ZEDIT_IF_FLAG ||
+          mode == ZEDIT_ARG1 ||
+          mode == ZEDIT_ARG2 ||
+          mode == ZEDIT_ARG3 ||
+          mode == ZEDIT_SARG1 ||
+          mode == ZEDIT_SARG2);
+}
 
 /* Submodes of MEDIT connectedness. */
 #define MEDIT_MAIN_MENU            	0
@@ -447,10 +476,12 @@ ACMD(do_oasis_redit);
 /* public functions from sedit.c */
 void sedit_setup_existing(struct descriptor_data *d, int rnum);
 void sedit_save_internally(struct descriptor_data *d);
+void sedit_products_menu(struct descriptor_data *d);
 void sedit_parse(struct descriptor_data *d, char *arg);
 ACMD(do_oasis_sedit);
 
 /* public functions from zedit.c */
+void zedit_setup(struct descriptor_data *d, int room_num);
 void zedit_parse(struct descriptor_data *d, char *arg);
 ACMD(do_oasis_zedit);
 

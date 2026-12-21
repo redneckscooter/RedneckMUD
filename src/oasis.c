@@ -114,10 +114,27 @@ void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
       free(OLC_ZONE(d)->builders);
     if (OLC_ZONE(d)->name)
       free(OLC_ZONE(d)->name);
-    if (OLC_ZONE(d)->cmd)
+    if (OLC_ZONE(d)->cmd) {
+      int subcmd;
+
+      for (subcmd = 0; OLC_ZONE(d)->cmd[subcmd].command != 'S'; subcmd++) {
+        free(OLC_ZONE(d)->cmd[subcmd].sarg1);
+        free(OLC_ZONE(d)->cmd[subcmd].sarg2);
+      }
       free(OLC_ZONE(d)->cmd);
+    }
     free(OLC_ZONE(d));
   }
+  free(OLC(d)->zedit_orig_ids);
+  OLC(d)->zedit_orig_ids = NULL;
+  OLC(d)->zedit_num_orig_ids = 0;
+  OLC(d)->zedit_has_orig_ids = FALSE;
+  OLC(d)->zedit_hook_disabled = 0;
+  OLC(d)->zedit_edit_cmd = '\0';
+  OLC(d)->zedit_edit_if_flag = FALSE;
+  OLC(d)->zedit_edit_arg1_vnum = NOTHING;
+  OLC(d)->zedit_edit_arg3_vnum = NOTHING;
+  OLC(d)->zedit_edit_id = 0;
 
   /* Check for a shop.  free_shop doesn't perform sanity checks, we must be
    * careful here. OLC_SHOP(d) is a _copy_ - no pointers to the original. Just
@@ -185,6 +202,16 @@ void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
      free(OLC_STORAGE(d));
      OLC_STORAGE(d) = NULL;
    }
+   if (OLC_TEDIT_STR(d)) {
+     free(OLC_TEDIT_STR(d));
+     OLC_TEDIT_STR(d) = NULL;
+   }
+   if (OLC_TEDIT_ORIG(d)) {
+     free(OLC_TEDIT_ORIG(d));
+     OLC_TEDIT_ORIG(d) = NULL;
+   }
+   OLC_TEDIT_TARGET(d) = NULL;
+   OLC_TEDIT_VERSION(d) = 0;
    /* hedit alone. Unconditional like the block above, and for the same
     * reason: it is a copy this editor owns. CLEANUP_STRUCTS skips
     * OLC_HELP's strings because those are handed to the help table on the
@@ -219,7 +246,8 @@ void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
 
   /* Restore descriptor playing status. */
   if (d->character) {
-    REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_WRITING);
+    if (!IS_NPC(d->character))
+      REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_WRITING);
 
     /* Only a descriptor that actually entered an editor should announce
      * leaving one.  dig, buildwalk and the copy commands borrow an
