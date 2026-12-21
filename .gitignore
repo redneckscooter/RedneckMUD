@@ -12,6 +12,7 @@ src/.accepted
 src/depend
 src/util/depend
 build/*
+startup.sh
 
 # Do not commit Log files
 logs/*
