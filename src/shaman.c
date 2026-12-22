@@ -12,12 +12,12 @@
 #include "act.h"
 #include "fight.h"
 
-#define SHAMAN_MOB_WOLF       700
-#define SHAMAN_MOB_RAVEN      701
-#define SHAMAN_MOB_EARTH      702
-#define SHAMAN_MOB_FIRE       703
-#define SHAMAN_MOB_WATER      704
-#define SHAMAN_MOB_ANCESTOR   705
+#define SHAMAN_MOB_WOLF       70000
+#define SHAMAN_MOB_RAVEN      70001
+#define SHAMAN_MOB_EARTH      70002
+#define SHAMAN_MOB_FIRE       70003
+#define SHAMAN_MOB_WATER      70004
+#define SHAMAN_MOB_ANCESTOR   70005
 
 #define SHAMAN_PET_PASSIVE    0
 #define SHAMAN_PET_ASSIST     1
