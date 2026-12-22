@@ -8,6 +8,7 @@
 #include "comm.h"
 #include "db.h"
 #include "handler.h"
+#include "interpreter.h"
 #include "act.h"
 #include "fight.h"
 
@@ -167,6 +168,16 @@ ACMD(do_petmode)
     send_to_char(ch, "Your companion's combat mode is now %s.\r\n", arg);
 }
 
+ACMD(do_petstay)
+{
+  if (!IS_NPC(ch) || !ch->mob_specials.is_shaman_summon || !ch->master) {
+    send_to_char(ch, "Only a summoned spirit can obey that order.\\r\\n");
+    return;
+  }
+  ch->mob_specials.shaman_pet_stay = TRUE;
+  act("$n settles in place and waits for its Shaman.", TRUE, ch, 0, 0, TO_ROOM);
+}
+
 ACMD(do_dismiss)
 {
   char arg[MAX_INPUT_LENGTH];
@@ -218,10 +229,15 @@ void shaman_auto_assist(struct char_data *owner)
 
   for (f = owner->followers; f; f = f->next) {
     struct char_data *pet = f->follower;
-    if (!is_shaman_pet(pet) || pet->mob_specials.shaman_pet_mode != SHAMAN_PET_AGGRESSIVE)
+    if (!is_shaman_pet(pet) || IN_ROOM(pet) != IN_ROOM(owner) || DEAD(pet))
       continue;
-    if (FIGHTING(pet) || IN_ROOM(pet) != IN_ROOM(owner) ||
-        GET_POS(pet) != POS_STANDING || DEAD(pet))
+    if (pet->mob_specials.shaman_pet_type == SHAMAN_TYPE_WATER &&
+        GET_HIT(owner) < GET_MAX_HIT(owner)) {
+      int healing = MAX(1, GET_LEVEL(owner) / 5);
+      GET_HIT(owner) = MIN(GET_MAX_HIT(owner), GET_HIT(owner) + healing);
+    }
+    if (pet->mob_specials.shaman_pet_mode != SHAMAN_PET_AGGRESSIVE ||
+        FIGHTING(pet) || GET_POS(pet) != POS_STANDING)
       continue;
     do_assist(pet, GET_NAME(owner), 0, 0);
   }
