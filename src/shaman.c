@@ -171,7 +171,7 @@ ACMD(do_petmode)
 ACMD(do_petstay)
 {
   if (!IS_NPC(ch) || !ch->mob_specials.is_shaman_summon || !ch->master) {
-    send_to_char(ch, "Only a summoned spirit can obey that order.\\r\\n");
+    send_to_char(ch, "Only a summoned spirit can obey that order.\r\n");
     return;
   }
   ch->mob_specials.shaman_pet_stay = TRUE;

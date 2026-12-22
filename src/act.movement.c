@@ -399,9 +399,6 @@ int perform_move(struct char_data *ch, int dir, int need_specials_check)
 
     for (k = ch->followers; k; k = next) {
       next = k->next;
-      if (IS_NPC(k->follower) && k->follower->mob_specials.is_shaman_summon &&
-          k->follower->mob_specials.shaman_pet_stay)
-        continue;
       if ((IN_ROOM(k->follower) == was_in) &&
 	  (GET_POS(k->follower) >= POS_STANDING)) {
 	act("You follow $N.\r\n", FALSE, k->follower, 0, ch, TO_CHAR);
@@ -1011,11 +1008,6 @@ ACMD(do_follow)
   }
 
   if (ch->master == leader) {
-    if (IS_NPC(ch) && ch->mob_specials.is_shaman_summon && ch->mob_specials.shaman_pet_stay) {
-      ch->mob_specials.shaman_pet_stay = FALSE;
-      act("$n resumes following $N.", TRUE, ch, 0, leader, TO_ROOM);
-      return;
-    }
     act("You are already following $M.", FALSE, ch, 0, leader, TO_CHAR);
     return;
   }

@@ -1003,7 +1003,6 @@ struct mob_special_data
   bool is_shaman_summon;      /**< This mobile was summoned by a Shaman. */
   byte shaman_pet_mode;       /**< SHAMAN_PET_* combat mode; session only. */
   byte shaman_pet_type;       /**< SHAMAN_PET_TYPE_* companion identity. */
-  bool shaman_pet_stay;       /**< A Shaman companion ordered to stay in place. */
   int innate_aff[AF_ARRAY_MAX]; /**< AFF flags this mob was created with */
 };
 
