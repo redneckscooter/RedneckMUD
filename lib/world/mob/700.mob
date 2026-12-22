@@ -1,0 +1,77 @@
+#700
+spirit wolf~ 
+a spirit wolf~
+A translucent wolf waits patiently at your side.
+~
+A powerful wolf-shaped spirit shimmers with pale blue light. Its eyes glow
+with ancient purpose, and its form ripples like mist in a cold wind.
+~
+8 0 0 0 0 0 0 0 0 E
+10 10 -10 2d4+0 1d4+0
+0 0
+8 8 0
+E
+#701
+spirit raven~
+a spirit raven~
+A spectral raven circles silently overhead.
+~
+A dark bird formed from drifting shadow and silver light watches the world
+with unnerving intelligence.
+~
+8 0 0 0 0 0 0 0 0 E
+8 12 -10 1d5+0 1d4+0
+0 0
+8 8 0
+E
+#702
+earth elemental~
+an earth elemental~
+A towering earth elemental stands guard.
+~
+This hulking guardian is shaped from stone, soil, and ancient roots. Each
+movement is slow, deliberate, and immensely powerful.
+~
+8 0 0 0 0 0 0 0 0 E
+12 8 -10 2d3+0 1d4+0
+0 0
+8 8 0
+E
+#703
+fire elemental~
+a fire elemental~
+A blazing fire elemental crackles with heat.
+~
+A humanoid shape of living flame dances and roars, casting flickering light
+across the room.
+~
+8 0 0 0 0 0 0 0 0 E
+10 10 -10 3d5+0 1d4+0
+0 0
+8 8 0
+E
+#704
+water elemental~
+a water elemental~
+A flowing water elemental glides nearby.
+~
+A graceful figure of swirling water and mist moves with a soothing rhythm.
+~
+8 0 0 0 0 0 0 0 0 E
+10 10 -10 2d4+0 1d4+0
+0 0
+8 8 0
+E
+#705
+ancestral guardian~
+an ancestral guardian~
+An ancestral guardian watches over its summoner.
+~
+An imposing warrior spirit clad in ethereal armor stands ready to defend
+the Shaman who called it from beyond the veil.
+~
+8 0 0 0 0 0 0 0 0 E
+15 10 -10 3d6+0 1d4+0
+0 0
+8 8 0
+E

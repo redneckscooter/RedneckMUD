@@ -1000,6 +1000,9 @@ struct mob_special_data
   byte damsizedice;   /**< The size of each die rolled for damage. */
   bool fought_as_player_pet;  /**< Was a player's pet in this fight. Cleared once conscious and out of combat. */
   bool died_as_player_pet;    /**< Retains pet status until deferred extraction. */
+  bool is_shaman_summon;      /**< This mobile was summoned by a Shaman. */
+  byte shaman_pet_mode;       /**< SHAMAN_PET_* combat mode; session only. */
+  byte shaman_pet_type;       /**< SHAMAN_PET_TYPE_* companion identity. */
   int innate_aff[AF_ARRAY_MAX]; /**< AFF flags this mob was created with */
 };
 

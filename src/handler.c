@@ -1128,6 +1128,10 @@ void extract_char_final(struct char_data *ch)
     write_to_output(ch->desc, "%s", CONFIG_MENU);
   }
 
+  /* Summoned Shaman companions are session-bound. Extract them before the
+   * ordinary follower teardown so ordinary charmed followers are preserved. */
+  shaman_cleanup_owner(ch);
+
   /* On with the character's assets... */
   if (ch->followers || ch->master)
     die_follower(ch);

@@ -65,6 +65,7 @@ void	close_descriptor_editors(struct descriptor_data *d);
 void	extract_char(struct char_data *ch);
 void	extract_char_final(struct char_data *ch);
 void	extract_pending_chars(void);
+void shaman_cleanup_owner(struct char_data *owner);
 
 /* find if character can see */
 struct char_data *get_player_vis(struct char_data *ch, char *name, int *number, int inroom);

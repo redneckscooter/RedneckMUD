@@ -184,6 +184,10 @@ ACMD(do_kick);
 ACMD(do_kill);
 ACMD(do_order);
 ACMD(do_rescue);
+ACMD(do_summon);
+ACMD(do_petmode);
+ACMD(do_dismiss);
+void shaman_auto_assist(struct char_data *owner);
 ACMD(do_whirlwind);
 ACMD(do_bandage);
 
