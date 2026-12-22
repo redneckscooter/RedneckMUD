@@ -149,6 +149,7 @@ struct guild_info_type guild_info[] = {
 /* Midgaard */
  { CLASS_MAGIC_USER,    3017,    SOUTH   },
  { CLASS_CLERIC,        3004,    NORTH   },
+ { CLASS_SHAMAN,        3004,    NORTH   },
  { CLASS_THIEF,         3027,    EAST   },
  { CLASS_WARRIOR,       3021,    EAST   },
 
