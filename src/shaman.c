@@ -172,10 +172,10 @@ ACMD(do_petscout)
 {
   if (!IS_NPC(ch) || !ch->mob_specials.is_shaman_summon ||
       ch->mob_specials.shaman_pet_type != SHAMAN_TYPE_RAVEN || !ch->master) {
-    send_to_char(ch, "Only your spirit raven can scout for you.\\r\\n");
+    send_to_char(ch, "Only your spirit raven can scout for you.\r\n");
     return;
   }
-  send_to_char(ch->master, "Your spirit raven scouts the nearby passages...\\r\\n");
+  send_to_char(ch->master, "Your spirit raven scouts the nearby passages...\r\n");
   do_scan(ch->master, "", 0, 0);
 }
 
