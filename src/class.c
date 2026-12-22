@@ -30,6 +30,7 @@ const char *class_abbrevs[] = {
   "Cl",
   "Th",
   "Wa",
+  "Sh",
   "\n"
 };
 
@@ -38,6 +39,7 @@ const char *pc_class_types[] = {
   "Cleric",
   "Thief",
   "Warrior",
+  "Shaman",
   "\n"
 };
 
@@ -48,7 +50,8 @@ const char *class_menu =
 "  [\t(C\t)]leric\r\n"
 "  [\t(T\t)]hief\r\n"
 "  [\t(W\t)]arrior\r\n"
-"  [\t(M\t)]agic-user\r\n";
+"  [\t(M\t)]agic-user\r\n"
+"  [\t(S\t)]haman\r\n";
 
 /* The code to interpret a class letter -- used in interpreter.c when a new
  * character is selecting a class and by 'set class' in act.wizard.c. */
@@ -61,6 +64,7 @@ int parse_class(char arg)
   case 'c': return CLASS_CLERIC;
   case 'w': return CLASS_WARRIOR;
   case 't': return CLASS_THIEF;
+  case 's': return CLASS_SHAMAN;
   default:  return CLASS_UNDEFINED;
   }
 }
@@ -125,11 +129,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR */
-  { 95,		95,	85,	80	},	/* learned level */
-  { 100,	100,	12,	12	},	/* max per practice */
-  { 25,		25,	0,	0	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	SHA */
+  { 95,		95,	85,	80,	95	},	/* learned level */
+  { 100,	100,	12,	12,	100	},	/* max per practice */
+  { 25,		25,	0,	0,	25	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -402,6 +406,7 @@ byte saving_throws(int class_num, int type, int level)
       break;
     }
     break;
+  case CLASS_SHAMAN: /* Shaman uses cleric saving throws. */
   case CLASS_CLERIC:
     switch (type) {
     case SAVING_PARA:	/* Paralyzation */
@@ -1230,6 +1235,7 @@ int thaco(int class_num, int level)
     default:
       log("SYSERR: Missing level for mage thac0.");
     }
+  case CLASS_SHAMAN: /* Shaman uses cleric THAC0. */
   case CLASS_CLERIC:
     switch (level) {
     case  0: return 100;
@@ -1398,6 +1404,14 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.con = table[4];
     ch->real_abils.cha = table[5];
     break;
+  case CLASS_SHAMAN:
+    ch->real_abils.wis = table[0];
+    ch->real_abils.intel = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.str = table[3];
+    ch->real_abils.dex = table[4];
+    ch->real_abils.cha = table[5];
+    break;
   case CLASS_CLERIC:
     ch->real_abils.wis = table[0];
     ch->real_abils.intel = table[1];
@@ -1482,7 +1496,7 @@ void do_start(struct char_data *ch)
  * what levelling will actually give them. */
 int practices_per_level(struct char_data *ch)
 {
-  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_SHAMAN(ch))
     return MAX(2, wis_app[GET_WIS(ch)].bonus);
 
   return MIN(2, MAX(1, wis_app[GET_WIS(ch)].bonus));
@@ -1500,6 +1514,13 @@ void advance_level(struct char_data *ch)
 
   case CLASS_MAGIC_USER:
     add_hp += rand_number(3, 8);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MIN(add_mana, 10);
+    add_move = rand_number(0, 2);
+    break;
+
+  case CLASS_SHAMAN:
+    add_hp += rand_number(6, 11);
     add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
     add_mana = MIN(add_mana, 10);
     add_move = rand_number(0, 2);
@@ -1614,6 +1635,23 @@ void init_spell_levels(void)
   spell_level(SPELL_ENCHANT_WEAPON, CLASS_MAGIC_USER, 26);
   spell_level(SPELL_CLONE, CLASS_MAGIC_USER, 30);
 
+  /* SHAMAN: spirit, nature, healing, and elemental magic. */
+  spell_level(SPELL_CURE_LIGHT, CLASS_SHAMAN, 1);
+  spell_level(SPELL_ARMOR, CLASS_SHAMAN, 1);
+  spell_level(SPELL_CREATE_WATER, CLASS_SHAMAN, 2);
+  spell_level(SPELL_DETECT_POISON, CLASS_SHAMAN, 2);
+  spell_level(SPELL_BLESS, CLASS_SHAMAN, 3);
+  spell_level(SPELL_INFRAVISION, CLASS_SHAMAN, 4);
+  spell_level(SPELL_DETECT_INVIS, CLASS_SHAMAN, 5);
+  spell_level(SPELL_PROT_FROM_EVIL, CLASS_SHAMAN, 6);
+  spell_level(SPELL_CURE_BLIND, CLASS_SHAMAN, 7);
+  spell_level(SPELL_CURE_CRITIC, CLASS_SHAMAN, 9);
+  spell_level(SPELL_REMOVE_POISON, CLASS_SHAMAN, 10);
+  spell_level(SPELL_CALL_LIGHTNING, CLASS_SHAMAN, 12);
+  spell_level(SPELL_SENSE_LIFE, CLASS_SHAMAN, 14);
+  spell_level(SPELL_HEAL, CLASS_SHAMAN, 18);
+  spell_level(SPELL_CONTROL_WEATHER, CLASS_SHAMAN, 20);
+
   /* CLERICS */
   spell_level(SPELL_CURE_LIGHT, CLASS_CLERIC, 1);
   spell_level(SPELL_ARMOR, CLASS_CLERIC, 1);
@@ -1723,6 +1761,7 @@ int level_exp(int chclass, int level)
     }
     break;
 
+    case CLASS_SHAMAN: /* Hybrid caster progression follows cleric XP. */
     case CLASS_CLERIC:
     switch (level) {
       case  0: return 0;
@@ -1884,13 +1923,41 @@ const char *title_male(int chclass, int level)
       case 25: return "the Minor Elemental";
       case 26: return "the Greater Elemental";
       case 27: return "the Crafter of Magics";
-      case 28: return "the Shaman";
+      case 28: return "the Spirit Weaver";
       case 29: return "the Keeper of Talismans";
       case 30: return "the Archmage";
       case LVL_IMMORT: return "the Immortal Warlock";
       case LVL_GOD: return "the Avatar of Magic";
       case LVL_GRGOD: return "the God of Magic";
       default: return "the Mage";
+    }
+
+    case CLASS_SHAMAN:
+    switch (level) {
+      case  1: return "the Spirit Seeker";
+      case  2: return "the Totem Keeper";
+      case  3: return "the Spirit Acolyte";
+      case  4: return "the Medicine Bearer";
+      case  5: return "the Dream Walker";
+      case  6: return "the Spirit Guide";
+      case  7: return "the Totem Binder";
+      case  8: return "the Ancestor Speaker";
+      case  9: return "the Spirit Healer";
+      case 10: return "the Storm Caller";
+      case 11: return "the Earth Warden";
+      case 12: return "the Flame Keeper";
+      case 13: return "the Seer";
+      case 14: return "the Spirit Walker";
+      case 15: return "the Elemental Adept";
+      case 16: return "the Ancestor's Voice";
+      case 17: return "the Spirit Master";
+      case 18: return "the Keeper of Balance";
+      case 19: return "the High Shaman";
+      case 20: return "the Elder";
+      case LVL_IMMORT: return "the Immortal Spirit Walker";
+      case LVL_GOD: return "the Avatar of the Ancestors";
+      case LVL_GRGOD: return "the Spirit Lord";
+      default: return "the Shaman";
     }
 
     case CLASS_CLERIC:
@@ -2024,13 +2091,41 @@ const char *title_female(int chclass, int level)
       case 25: return "the Minor Elementress";
       case 26: return "the Greater Elementress";
       case 27: return "the Crafter of Magics";
-      case 28: return "Shaman";
+      case 28: return "the Spirit Weaver";
       case 29: return "the Keeper of Talismans";
       case 30: return "Archwitch";
       case LVL_IMMORT: return "the Immortal Enchantress";
       case LVL_GOD: return "the Empress of Magic";
       case LVL_GRGOD: return "the Goddess of Magic";
       default: return "the Witch";
+    }
+
+    case CLASS_SHAMAN:
+    switch (level) {
+      case  1: return "the Spirit Seeker";
+      case  2: return "the Totem Keeper";
+      case  3: return "the Spirit Acolyte";
+      case  4: return "the Medicine Bearer";
+      case  5: return "the Dream Walker";
+      case  6: return "the Spirit Guide";
+      case  7: return "the Totem Binder";
+      case  8: return "the Ancestor Speaker";
+      case  9: return "the Spirit Healer";
+      case 10: return "the Storm Caller";
+      case 11: return "the Earth Warden";
+      case 12: return "the Flame Keeper";
+      case 13: return "the Seer";
+      case 14: return "the Spirit Walker";
+      case 15: return "the Elemental Adept";
+      case 16: return "the Ancestor's Voice";
+      case 17: return "the Spirit Master";
+      case 18: return "the Keeper of Balance";
+      case 19: return "the High Shaman";
+      case 20: return "the Elder";
+      case LVL_IMMORT: return "the Immortal Spirit Walker";
+      case LVL_GOD: return "the Avatar of the Ancestors";
+      case LVL_GRGOD: return "the Spirit Lady";
+      default: return "the Shaman";
     }
 
     case CLASS_CLERIC:
