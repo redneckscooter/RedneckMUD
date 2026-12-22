@@ -903,6 +903,9 @@ do                                                              \
 /** 1 if ch is warrior class, 0 if not. */
 #define IS_WARRIOR(ch)		(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_WARRIOR))
+/** 1 if ch is shaman class, 0 if not. */
+#define IS_SHAMAN(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_SHAMAN))
 
 /** Defines if ch is outdoors or not. */
 #define OUTSIDE(ch) (!ROOM_FLAGGED(IN_ROOM(ch), ROOM_INDOORS))
