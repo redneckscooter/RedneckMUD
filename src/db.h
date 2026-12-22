@@ -221,8 +221,11 @@
 /* structure for the reset commands */
 struct reset_com {
    char	command;   /* current command                      */
+   char	orig_cmd;  /* command disabled in-place in zedit   */
 
    bool if_flag;	/* if TRUE: exe only if preceding exe'd */
+   unsigned long cmd_id; /* monotonic id linking live cmd & zedit draft */
+   unsigned long orig_cmd_id; /* zedit draft's original live slot id */
    int	arg1;		/*                                      */
    int	arg2;		/* Arguments to the command             */
    int	arg3;		/*                                      */
@@ -241,6 +244,15 @@ struct reset_com {
     *  'T': Trigger command
     *  'V': Assign a variable */
 };
+
+/* Disable a zedit draft command in place while preserving which command type
+ * was removed, so zedit_save_internally() can keep sibling G/E/P commands
+ * without allowing orphaned commands after a removed M/O. */
+static inline void zedit_disable_command(struct reset_com *cmd)
+{
+  cmd->orig_cmd = cmd->command;
+  cmd->command = '*';
+}
 
 /* zone definition structure. for the 'zone-table'   */
 struct zone_data {

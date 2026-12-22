@@ -122,6 +122,20 @@ void page_string(struct descriptor_data *d, char *str, int keep_internal)
 __attribute__((weak))
 void parse_tab(char *str) { (void)str; }
 
+__attribute__((weak))
+void string_abort(struct descriptor_data *d) { (void)d; }
+
+__attribute__((weak))
+void clear_pager(struct descriptor_data *d) { (void)d; }
+
+__attribute__((weak))
+void close_descriptor_editors(struct descriptor_data *d) { (void)d; }
+
+/* ---------- oasis.c ---------- */
+__attribute__((weak))
+void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
+{ (void)d; (void)cleanup_type; }
+
 /* ---------- handler.c ---------- */
 __attribute__((weak))
 bool affected_by_spell(struct char_data *ch, int spell)
@@ -516,6 +530,7 @@ STUB_ACMD(do_wizupdate)
 STUB_ACMD(do_wizutil)
 STUB_ACMD(do_write)
 STUB_ACMD(do_zcheck)
+STUB_ACMD(do_zdelete)
 STUB_ACMD(do_zlock)
 STUB_ACMD(do_zpurge)
 STUB_ACMD(do_zreset)
@@ -536,6 +551,7 @@ struct obj_data           *object_list      = NULL;
 struct obj_data           *obj_proto        = NULL;
 
 /* ---------- fight.c ---------- */
+__attribute__((weak))
 struct char_data          *combat_list      = NULL;
 
 __attribute__((weak))
@@ -562,6 +578,9 @@ int Crash_delete_crashfile(struct char_data *ch) { (void)ch; return 0; }
 /* ---------- dg_scripts.c ---------- */
 __attribute__((weak))
 void extract_script(void *thing, int type) { (void)thing; (void)type; }
+
+__attribute__((weak))
+void clear_script_waits(struct script_data *sc) { (void)sc; }
 
 __attribute__((weak))
 void extract_script_mem(struct script_memory *sc) { (void)sc; }
