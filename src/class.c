@@ -1704,6 +1704,10 @@ void init_spell_levels(void)
   spell_level(SKILL_TRACK, CLASS_SHAMAN, 9);
   spell_level(SKILL_BASH, CLASS_SHAMAN, 12);
   spell_level(SKILL_WHIRLWIND, CLASS_SHAMAN, 23);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_SHAMAN, 23);
+  spell_level(SKILL_ENHANCED_DAMAGE, CLASS_SHAMAN, 30);
+  spell_level(SKILL_MEDITATION, CLASS_SHAMAN, 9);
+  spell_level(SKILL_LORE, CLASS_SHAMAN, 4);
 
   /* CLERICS */
   spell_level(SPELL_CURE_LIGHT, CLASS_CLERIC, 1);
