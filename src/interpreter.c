@@ -206,10 +206,12 @@ cpp_extern const struct command_info cmd_info[] = {
   { "list"     , "lis"     , POS_STANDING, do_not_here , 0, 0 },
   { "links"    , "lin"     , POS_STANDING, do_links    , LVL_GOD, 0 },
   { "lock"     , "loc"     , POS_SITTING , do_gen_door , 0, SCMD_LOCK },
+  { "lore"     , "lore"    , POS_RESTING , do_lore     , 0, 0 },
   { "load"     , "load"     , POS_DEAD    , do_load     , LVL_BUILDER, 0 },
 
   { "motd"     , "motd"    , POS_DEAD    , do_gen_ps   , 0, SCMD_MOTD },
   { "mail"     , "mail"    , POS_STANDING, do_not_here , 1, 0 },
+  { "meditate" , "med"     , POS_RESTING , do_meditate , 0, 0 },
   { "map"      , "map"     , POS_STANDING, do_map      , 1, 0 },
   { "medit"    , "med"     , POS_DEAD    , do_oasis_medit, LVL_BUILDER, 0 },
   { "mlist"    , "mlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_MLIST },
