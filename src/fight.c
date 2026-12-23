@@ -996,6 +996,12 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
     if (GET_POS(victim) < POS_FIGHTING)
       dam *= 1 + (POS_FIGHTING - GET_POS(victim)) / 3;
 
+    /* Shaman enhanced damage: a trained spirit strike adds a small bonus. */
+    if (!IS_NPC(ch) && GET_CLASS(ch) == CLASS_SHAMAN &&
+        GET_SKILL(ch, SKILL_ENHANCED_DAMAGE) > 0 &&
+        rand_number(1, 100) <= GET_SKILL(ch, SKILL_ENHANCED_DAMAGE))
+      dam += MAX(1, GET_LEVEL(ch) / 8);
+
     /* at least 1 hp damage min per hit */
     dam = MAX(1, dam);
 
@@ -1064,6 +1070,12 @@ void perform_violence(void)
     shaman_auto_assist(ch);
 
     hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
+    /* Shaman second attack is a chance-based extra swing after the primary hit. */
+    if (!IS_NPC(ch) && GET_CLASS(ch) == CLASS_SHAMAN && FIGHTING(ch) &&
+        IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)) && GET_POS(ch) >= POS_FIGHTING &&
+        GET_SKILL(ch, SKILL_SECOND_ATTACK) > 0 &&
+        rand_number(1, 100) <= GET_SKILL(ch, SKILL_SECOND_ATTACK))
+      hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
     if (MOB_FLAGGED(ch, MOB_SPEC) && GET_MOB_SPEC(ch) && !MOB_FLAGGED(ch, MOB_NOTDEADYET)) {
       char actbuf[MAX_INPUT_LENGTH] = "";
       (GET_MOB_SPEC(ch)) (ch, ch, 0, actbuf);
