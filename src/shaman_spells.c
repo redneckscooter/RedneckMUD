@@ -140,9 +140,13 @@ static void shaman_spell(int level, struct char_data *ch,
     affect_from_char(victim, SPELL_DYSENTERY);
     send_to_char(victim, "A cleansing wave of magic passes over you.\r\n");
     break;
-  case SPELL_MASS_INVIS:
-    shaman_affect_flag(victim, spellnum, AFF_INVISIBLE, duration);
+  case SPELL_MASS_INVIS: {
+    struct char_data *member;
+    for (member = world[IN_ROOM(ch)].people; member; member = member->next_in_room)
+      if (member == ch || (GROUP(ch) && GROUP(member) == GROUP(ch)))
+        shaman_affect_flag(member, spellnum, AFF_INVISIBLE, duration);
     break;
+  }
   case SPELL_ETHEREAL_PASSAGE:
     spell_recall(level, ch, victim, NULL);
     break;
