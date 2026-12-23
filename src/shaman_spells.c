@@ -11,6 +11,7 @@
 #include "handler.h"
 #include "fight.h"
 #include "class.h"
+#include "db.h"
 
 static void shaman_affect(struct char_data *victim, int spellnum,
                           int location, int modifier, int duration)
