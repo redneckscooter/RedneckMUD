@@ -253,3 +253,51 @@ void shaman_auto_assist(struct char_data *owner)
     do_assist(pet, GET_NAME(owner), 0, 0);
   }
 }
+
+/* Shaman utility skills. */
+ACMD(do_meditate)
+{
+  int gain;
+  if (!IS_SHAMAN(ch) || IS_NPC(ch) || GET_SKILL(ch, SKILL_MEDITATION) <= 0) {
+    send_to_char(ch, "You have not learned the art of shamanic meditation.\r\n");
+    return;
+  }
+  if (GET_POS(ch) == POS_FIGHTING || FIGHTING(ch)) {
+    send_to_char(ch, "You cannot meditate while fighting.\r\n");
+    return;
+  }
+  if (GET_MANA(ch) >= GET_MAX_MANA(ch)) {
+    send_to_char(ch, "Your spirit is already fully rested.\r\n");
+    return;
+  }
+  if (rand_number(1, 100) > GET_SKILL(ch, SKILL_MEDITATION)) {
+    send_to_char(ch, "You cannot quiet your thoughts enough to meditate.\r\n");
+    WAIT_STATE(ch, PULSE_VIOLENCE);
+    return;
+  }
+  gain = 4 + GET_LEVEL(ch) / 3;
+  GET_MANA(ch) = MIN(GET_MAX_MANA(ch), GET_MANA(ch) + gain);
+  send_to_char(ch, "You settle into meditation and restore %d mana.\r\n", gain);
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+}
+
+ACMD(do_lore)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct obj_data *obj;
+  one_argument(argument, arg);
+  if (!IS_SHAMAN(ch) || IS_NPC(ch) || GET_SKILL(ch, SKILL_LORE) <= 0) {
+    send_to_char(ch, "You have not learned the Shaman's lore.\r\n");
+    return;
+  }
+  if (!*arg) {
+    send_to_char(ch, "Lore what item?\r\n");
+    return;
+  }
+  if (!(obj = get_obj_vis(ch, arg))) {
+    send_to_char(ch, "You cannot identify that item.\r\n");
+    return;
+  }
+  spell_identify(GET_LEVEL(ch), ch, ch, obj);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+}
