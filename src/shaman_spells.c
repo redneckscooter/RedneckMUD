@@ -24,6 +24,16 @@ static void shaman_affect(struct char_data *victim, int spellnum,
   affect_join(victim, &af, TRUE, FALSE, TRUE, FALSE);
 }
 
+static void shaman_affect_flag(struct char_data *victim, int spellnum, int flag, int duration)
+{
+  struct affected_type af;
+  new_affect(&af);
+  af.spell = spellnum;
+  af.duration = duration;
+  SET_BIT_AR(af.bitvector, flag);
+  affect_join(victim, &af, TRUE, FALSE, TRUE, FALSE);
+}
+
 static void shaman_spell(int level, struct char_data *ch,
                          struct char_data *victim, int spellnum)
 {
@@ -130,8 +140,8 @@ static void shaman_spell(int level, struct char_data *ch,
     affect_from_char(victim, SPELL_DYSENTERY);
     send_to_char(victim, "A cleansing wave of magic passes over you.\r\n");
     break;
-  case SPELL_MASS_INVIS: case SPELL_DARK_SHROUD:
-    shaman_affect(victim, spellnum, APPLY_AC, -20, duration);
+  case SPELL_MASS_INVIS:
+    shaman_affect_flag(victim, spellnum, AFF_INVISIBLE, duration);
     break;
   case SPELL_ETHEREAL_PASSAGE:
     spell_recall(level, ch, victim, NULL);
