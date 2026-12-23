@@ -192,6 +192,8 @@ ACMD(do_dismiss);
 void shaman_auto_assist(struct char_data *owner);
 ACMD(do_whirlwind);
 ACMD(do_bandage);
+ACMD(do_meditate);
+ACMD(do_lore);
 
 /*****************************************************************************
  * Begin Functions and defines for act.other.c
