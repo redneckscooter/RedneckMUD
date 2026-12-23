@@ -11,6 +11,7 @@
 #include "interpreter.h"
 #include "act.h"
 #include "fight.h"
+#include "spells.h"
 
 #define SHAMAN_MOB_WOLF       65000
 #define SHAMAN_MOB_RAVEN      65001
