@@ -74,8 +74,7 @@ static void shaman_spell(int level, struct char_data *ch,
     dam = MIN(dam, MAX(10, level * 3));
     if (mag_savingthrow(victim, SAVING_SPELL, 0))
       dam /= 2;
-    damage(ch, victim, dam, spellnum);
-    if (GET_POS(victim) <= POS_DEAD)
+    if (damage(ch, victim, dam, spellnum) == -1)
       return;
   }
   if (heal > 0) {
