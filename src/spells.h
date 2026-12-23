@@ -94,7 +94,43 @@
 #define SPELL_FLY                    53 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_DARKNESS               54
 /** Total Number of defined spells */
-#define NUM_SPELLS                   54
+#define SPELL_CAUSE_CONTINUAL         55
+#define SPELL_CAUSE_SERIOUS           56
+#define SPELL_FAERIE_FIRE             57
+#define SPELL_STIGMATIZE              58
+#define SPELL_FAST_HEALING            59
+#define SPELL_CAUSE_CRITICAL          60
+#define SPELL_WEAKEN                  61
+#define SPELL_PROTECTION              62
+#define SPELL_CURE_SERIOUS            63
+#define SPELL_PLAGUE                  64
+#define SPELL_WEAPON_FREEING          65
+#define SPELL_PROTECTIVE_SHIELD       66
+#define SPELL_DEMONIC_VISAGE          67
+#define SPELL_FAERIE_FOG              68
+#define SPELL_HEX                     69
+#define SPELL_DISPEL_MAGIC            70
+#define SPELL_FRENZY                  71
+#define SPELL_TRANCE                  72
+#define SPELL_WARCRY                  73
+#define SPELL_ENFEEBLEMENT            74
+#define SPELL_PHANTOM_GRASP           75
+#define SPELL_CURE_DISEASE            76
+#define SPELL_HEADSHRINKING           77
+#define SPELL_LESSER_BOON             78
+#define SPELL_DETERIORATE             79
+#define SPELL_DEMONIC_PUSH            80
+#define SPELL_ETHEREAL_PASSAGE        81
+#define SPELL_INSOMNIA                82
+#define SPELL_FLAY_HEALTH             83
+#define SPELL_DYSENTERY               84
+#define SPELL_MASS_INVIS              85
+#define SPELL_DARK_SHROUD             86
+#define SPELL_BLASPHEMY               87
+#define SPELL_HYSTERIA                88
+#define SPELL_BANES                   89
+#define SPELL_CONVERSION              90
+#define NUM_SPELLS                   90
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -283,6 +319,7 @@ void affect_update(void);
 ACMD(do_cast);
 void unused_spell(int spl);
 void mag_assign_spells(void);
+void spell_shaman_ability(int level, struct char_data *ch, struct char_data *victim, struct obj_data *obj, int spellnum);
 
 /* Global variables */
 extern struct spell_info_type spell_info[];
