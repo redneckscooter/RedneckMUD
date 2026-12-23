@@ -148,6 +148,12 @@
 #define SKILL_TRACK                 140 /* Reserved Skill[] DO NOT CHANGE */
 #define SKILL_BANDAGE               141 /* Reserved Skill[] DO NOT CHANGE */
 
+/* New Shaman skills. */
+#define SKILL_SECOND_ATTACK         142
+#define SKILL_ENHANCED_DAMAGE       143
+#define SKILL_MEDITATION            144
+#define SKILL_LORE                  145
+
 /* New skills may be added here up to MAX_SKILLS (200) */
 
 /* NON-PLAYER AND OBJECT SPELLS AND SKILLS: The practice levels for the spells
