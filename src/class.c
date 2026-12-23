@@ -1636,22 +1636,32 @@ void init_spell_levels(void)
   spell_level(SPELL_ENCHANT_WEAPON, CLASS_MAGIC_USER, 26);
   spell_level(SPELL_CLONE, CLASS_MAGIC_USER, 30);
 
-  /* SHAMAN: spirit, nature, healing, and elemental magic. */
-  spell_level(SPELL_CURE_LIGHT, CLASS_SHAMAN, 1);
-  spell_level(SPELL_ARMOR, CLASS_SHAMAN, 1);
-  spell_level(SPELL_CREATE_WATER, CLASS_SHAMAN, 2);
-  spell_level(SPELL_DETECT_POISON, CLASS_SHAMAN, 2);
-  spell_level(SPELL_BLESS, CLASS_SHAMAN, 3);
-  spell_level(SPELL_INFRAVISION, CLASS_SHAMAN, 4);
-  spell_level(SPELL_DETECT_INVIS, CLASS_SHAMAN, 5);
-  spell_level(SPELL_PROT_FROM_EVIL, CLASS_SHAMAN, 6);
-  spell_level(SPELL_CURE_BLIND, CLASS_SHAMAN, 7);
-  spell_level(SPELL_CURE_CRITIC, CLASS_SHAMAN, 9);
-  spell_level(SPELL_REMOVE_POISON, CLASS_SHAMAN, 10);
-  spell_level(SPELL_CALL_LIGHTNING, CLASS_SHAMAN, 12);
-  spell_level(SPELL_SENSE_LIFE, CLASS_SHAMAN, 14);
-  spell_level(SPELL_HEAL, CLASS_SHAMAN, 18);
-  spell_level(SPELL_CONTROL_WEATHER, CLASS_SHAMAN, 20);
+  /* SHAMAN: Abilities adapted from the Abandoned Realms Shaman list.
+   * Only spells with an existing equivalent in this codebase are assigned.
+   * Custom Abandoned Realms spells without an implementation here remain
+   * unavailable until their spell routines are added. */
+  spell_level(SPELL_CURE_LIGHT, CLASS_SHAMAN, 3);
+  spell_level(SPELL_BLINDNESS, CLASS_SHAMAN, 4);
+  spell_level(SPELL_DETECT_ALIGN, CLASS_SHAMAN, 4); /* detect good / alignment */
+  spell_level(SPELL_DETECT_MAGIC, CLASS_SHAMAN, 4);
+  spell_level(SPELL_DETECT_INVIS, CLASS_SHAMAN, 6);
+  spell_level(SPELL_IDENTIFY, CLASS_SHAMAN, 7);
+  spell_level(SPELL_POISON, CLASS_SHAMAN, 7);
+  spell_level(SPELL_INFRAVISION, CLASS_SHAMAN, 9);
+  spell_level(SPELL_EARTHQUAKE, CLASS_SHAMAN, 10);
+  spell_level(SPELL_SUMMON, CLASS_SHAMAN, 11);
+  spell_level(SPELL_ARMOR, CLASS_SHAMAN, 14);
+  spell_level(SPELL_CURSE, CLASS_SHAMAN, 15);
+  spell_level(SPELL_STRENGTH, CLASS_SHAMAN, 18); /* giant strength */
+  spell_level(SPELL_ENERGY_DRAIN, CLASS_SHAMAN, 19);
+  spell_level(SPELL_HARM, CLASS_SHAMAN, 20);
+  spell_level(SPELL_CURE_BLIND, CLASS_SHAMAN, 21);
+  spell_level(SPELL_CURE_CRITIC, CLASS_SHAMAN, 21);
+  spell_level(SPELL_LOCATE_OBJECT, CLASS_SHAMAN, 22);
+  spell_level(SPELL_SANCTUARY, CLASS_SHAMAN, 26);
+  spell_level(SPELL_REMOVE_POISON, CLASS_SHAMAN, 29); /* cure poison */
+  spell_level(SPELL_WORD_OF_RECALL, CLASS_SHAMAN, 29);
+  spell_level(SPELL_REMOVE_CURSE, CLASS_SHAMAN, 30);
 
   /* CLERICS */
   spell_level(SPELL_CURE_LIGHT, CLASS_CLERIC, 1);
