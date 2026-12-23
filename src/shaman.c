@@ -295,7 +295,7 @@ ACMD(do_lore)
     send_to_char(ch, "Lore what item?\r\n");
     return;
   }
-  if (!(obj = get_obj_vis(ch, arg))) {
+  if (!(obj = get_obj_vis(ch, arg, NULL))) {
     send_to_char(ch, "You cannot identify that item.\r\n");
     return;
   }
