@@ -355,7 +355,6 @@ void affect_update(void);
 ACMD(do_cast);
 void unused_spell(int spl);
 void mag_assign_spells(void);
-void spell_shaman_ability(int level, struct char_data *ch, struct char_data *victim, struct obj_data *obj, int spellnum);
 
 /* Global variables */
 extern struct spell_info_type spell_info[];
